@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manikanta Finance</title>
+<meta name="claude:search" content="An interactive calculator that shows how much money you lose by starting insurance and investing in your late 20s instead of your early 20s. Compares term insurance premiums and long-term investment growth side by side. Bold indigo and coral design. Similar to a cost of delay or SIP delay calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1a3a;--paper:#f6f6fb;--card:#fff;--indigo:#4338ca;--btn:#fff;--coral:#d93a41;--line:#d8d8ea;--soft:#e8e8f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ececff;--paper:#12112b;--card:#1c1b3d;--indigo:#9a92ff;--btn:#12112b;--coral:#ff7a80;--line:#34336a;--soft:#26255a;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ececff;--paper:#12112b;--card:#1c1b3d;--indigo:#9a92ff;--btn:#12112b;--coral:#ff7a80;--line:#34336a;--soft:#26255a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 24px}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700;letter-spacing:-.03em;max-width:15ch}
+header p{max-width:56ch;font-size:1.1rem}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:22px;margin-bottom:20px}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 28px}
+label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:4px}
+label output{color:var(--indigo)}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+select{width:100%;padding:9px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.lost{background:var(--ink);color:var(--paper);border-radius:10px;padding:28px;margin-bottom:20px}
+.lost .n{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(2.6rem,9vw,5rem);font-weight:700;color:var(--coral);line-height:1}
+.lost p{margin:.5em 0 0;max-width:60ch}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar{height:34px;border-radius:5px;background:var(--soft);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--indigo);transition:width .4s}
+.bar.late i{background:var(--coral)}
+.k{font-size:.9rem;opacity:.8}
+.v{font-family:"Familjen Grotesk",sans-serif;font-size:1.8rem;font-weight:700}
+.err{color:var(--coral);font-weight:600}
+.tips li{margin-bottom:.6em}
+footer{padding:24px 0 40px;font-size:.9rem;opacity:.85}
+@media(max-width:700px){.controls,.cmp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div style="font-family:'Familjen Grotesk',system-ui,sans-serif;font-weight:700;font-size:1.5rem;color:var(--indigo);margin-bottom:14px">Manikanta Finance</div>
+ <h1>What does waiting till your late 20s cost you?</h1>
+ <p>Two people save the same amount every month and buy the same term cover. One starts in their early 20s, the other a few years later. Move the sliders to see the gap.</p>
+</header>
+
+<div class="panel"><div class="controls">
+ <div><label for="a">Early starter begins at age <output id="ao"></output></label><input type="range" id="a" min="18" max="30" value="22"></div>
+ <div><label for="b">Late starter begins at age <output id="bo"></output></label><input type="range" id="b" min="19" max="40" value="28"></div>
+ <div><label for="m">Monthly investment (₹) <output id="mo"></output></label><input type="range" id="m" min="500" max="50000" step="500" value="5000"></div>
+ <div><label for="r">Assumed yearly return</label><select id="r"><option value="8">8% (cautious)</option><option value="10" selected>10% (moderate)</option><option value="12">12% (optimistic)</option></select></div>
+</div></div>
+
+<div id="res" aria-live="polite"></div>
+
+<div class="panel">
+ <h2>How to avoid this gap</h2>
+ <ul class="tips">
+  <li>Buy a term plan and a basic health plan as soon as you earn. Premiums are lowest and you pass medical checks easily.</li>
+  <li>Health insurance waiting periods only start the day you buy, so every year you wait is a year of conditions that stay uncovered.</li>
+  <li>Start a small SIP now and raise it with each pay rise. Time in the market matters more than the starting amount.</li>
+ </ul>
+</div>
+<footer>Illustration only, not financial advice. Term premium is modelled as ₹8,000 a year at age 22 for ₹1 crore cover, rising about 7% for each year of age and fixed for the policy term. Real premiums depend on the insurer, health, habits and cover. Mutual fund investments are subject to market risks and returns are not guaranteed. Read all scheme and policy documents carefully.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const crore=n=>n>=1e7?"₹"+(n/1e7).toFixed(2)+" crore":n>=1e5?"₹"+(n/1e5).toFixed(2)+" lakh":inr(n);
+const RETIRE=60;
+const term=a=>8000*Math.pow(1.07,a-22);
+const fv=(p,r,yrs)=>{const i=r/12/100,n=yrs*12;return p*((Math.pow(1+i,n)-1)/i)*(1+i);};
+function calc(){
+  const a=+$("a").value,b=+$("b").value,m=+$("m").value,r=+$("r").value;
+  $("ao").textContent=a;$("bo").textContent=b;$("mo").textContent=inr(m);
+  if(b<=a){$("res").innerHTML='<div class="panel err">The late starter must begin at an older age than the early starter. Move the sliders apart.</div>';return;}
+  const E={corpus:fv(m,r,RETIRE-a),prem:term(a)*(RETIRE-a),paid:m*12*(RETIRE-a)};
+  const L={corpus:fv(m,r,RETIRE-b),prem:term(b)*(RETIRE-b),paid:m*12*(RETIRE-b)};
+  const lostCorpus=E.corpus-L.corpus,extraPrem=term(b)-term(a),delay=b-a;
+  const max=E.corpus;
+  $("res").innerHTML=`
+  <div class="lost"><div class="k">Waiting ${delay} year${delay>1?"s":""} costs you about</div>
+   <div class="n">${crore(lostCorpus)}</div>
+   <p>That is the investment growth you give up by age ${RETIRE}. Each year of delay costs roughly ${crore(lostCorpus/delay)} on average. You also pay ${inr(extraPrem)} more every year for the same term cover, and you carry ${delay} more year${delay>1?"s":""} of risk with no cover.</p></div>
+  <div class="cmp">
+   <div class="panel"><h3>Started at ${a}</h3><div class="k">Corpus at ${RETIRE}</div><div class="v">${crore(E.corpus)}</div>
+    <div class="bar" role="img" aria-label="Early starter corpus"><i style="width:100%"></i></div>
+    <div class="k">Term premium per year</div><div class="v">${inr(term(a))}</div>
+    <div class="k">Money you put in: ${crore(E.paid)}</div></div>
+   <div class="panel"><h3>Started at ${b}</h3><div class="k">Corpus at ${RETIRE}</div><div class="v">${crore(L.corpus)}</div>
+    <div class="bar late" role="img" aria-label="Late starter corpus"><i style="width:${(L.corpus/max*100).toFixed(1)}%"></i></div>
+    <div class="k">Term premium per year</div><div class="v">${inr(term(b))}</div>
+    <div class="k">Money you put in: ${crore(L.paid)}</div></div>
+  </div>`;
+}
+["a","b","m","r"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>
